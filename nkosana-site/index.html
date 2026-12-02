@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nkosana Mhlanga | Footwear made slow</title>
+<meta name="description" content="Handmade footwear by Nkosana Mhlanga. Design your own pair, or request a numbered pair from The First 70.">
+<meta property="og:title" content="Nkosana Mhlanga | Footwear made slow">
+<meta property="og:description" content="Design your own pair, or request a numbered pair from The First 70.">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/8b9a476d-45f7-43ec-8b7f-f8a791d70ea4.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+:root{
+  --white:#ffffff;--grey:#e9e7e4;--grey2:#f3f2f0;--ink:#111111;--muted:#6f6d6a;--line:#dcdad6;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"Courier New",Courier,monospace;
+  --logo:"Archivo Black","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(1rem,3vw,2rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+.caps{text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== announcement + header ===== */
+.announce{background:var(--ink);color:var(--white);text-align:center;font-size:.95rem;padding:.7rem var(--pad);font-weight:500}
+.header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:1.1rem var(--pad);background:rgba(255,255,255,.96);backdrop-filter:blur(8px)}
+.logo{font-family:var(--logo);font-size:1.35rem;letter-spacing:.55em;text-decoration:none;margin-right:-.55em;line-height:1}
+.header__tools{display:flex;align-items:center;gap:1.5rem}
+.icon-btn{position:relative;background:none;border:0;padding:.3rem;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.icon-btn svg{width:28px;height:28px}
+.bag-count{position:absolute;top:-2px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--white);font-size:.7rem;font-family:var(--sans);display:grid;place-items:center;padding:0 4px}
+.bag-count[data-n="0"]{display:none}
+
+/* ===== drawers ===== */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(17,17,17,.35);opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:60;top:0;bottom:0;width:min(88vw,520px);background:var(--white);display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+.drawer--left{left:0;transform:translateX(-100%)}
+.drawer--right{right:0;transform:translateX(100%)}
+.drawer.on{transform:none}
+.drawer__top{display:flex;justify-content:space-between;align-items:center;padding:1.6rem 2rem}
+.close{background:none;border:0;cursor:pointer;padding:.3rem}
+.close svg{width:26px;height:26px}
+.menu__big{list-style:none;margin:2.5rem 0 0;padding:0 2rem}
+.menu__big a{display:block;text-decoration:none;font-size:clamp(2rem,6vw,2.6rem);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.menu__big li.gap{margin-top:2.25rem}
+.menu__big a:hover{color:var(--muted)}
+.menu__small{list-style:none;margin:auto 0 0;padding:3rem 2rem 1rem}
+.menu__small li{padding:.8rem 0;font-size:1.15rem;display:flex;justify-content:space-between}
+.menu__small a{text-decoration:none}
+.menu__social{display:flex;gap:1.75rem;padding:1.5rem 2rem 2.5rem}
+.menu__social svg{width:30px;height:30px}
+
+/* ===== buttons ===== */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.4rem;padding:0 2rem;border-radius:999px;font-family:var(--sans);font-size:1.05rem;font-weight:500;text-decoration:none;cursor:pointer;border:1px solid var(--ink);transition:background .25s,color .25s}
+.pill--solid{background:var(--ink);color:var(--white)}
+.pill--solid:hover{background:#333}
+.pill--line{background:transparent;color:var(--ink)}
+.pill--line:hover{background:var(--ink);color:var(--white)}
+.pill--wide{width:100%}
+.pill:disabled{opacity:.5;cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;gap:.55rem;font-size:1.05rem;font-weight:500}
+.badge::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.badge.live::before{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* ===== hero ===== */
+.hero{padding:0 var(--pad)}
+.hero__panel{position:relative;background:var(--grey);aspect-ratio:16/10;max-height:calc(100vh - 9rem);width:100%;overflow:hidden}
+@media (max-width:760px){.hero__panel{aspect-ratio:4/5;max-height:none}}
+.hero__panel model-viewer,.hero__fallback{position:absolute;inset:0;width:100%;height:100%}
+.hero__fallback{object-fit:contain;padding:8%}
+model-viewer{background:transparent;--poster-color:transparent;--progress-bar-color:var(--ink);outline:none}
+.hero__badge{position:absolute;top:1.4rem;right:1.6rem;z-index:2}
+.hero__note{position:absolute;left:1.6rem;bottom:1.4rem;z-index:2;font-size:.8rem;color:var(--muted)}
+.hero__trying{position:absolute;right:1.6rem;bottom:1.4rem;z-index:2;font-size:.8rem;color:var(--muted)}
+.hero__trying b{color:var(--ink);font-weight:400}
+.hero__copy{padding:2.2rem 0 1rem;max-width:44rem}
+.eyebrow{font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;margin:0 0 1.6rem}
+.h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:0}
+.lede{font-family:var(--mono);font-size:1.05rem;line-height:1.6;margin:2rem 0 0;max-width:40ch}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* ===== section heads ===== */
+.sec{padding:clamp(4rem,8vw,6.5rem) var(--pad) 0}
+.sec__head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.2rem}
+.sec__title{display:flex;align-items:flex-start;gap:.6rem;margin:0;font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:500;letter-spacing:-.01em}
+.sec__no{font-family:var(--mono);font-size:.9rem;font-weight:400;margin-top:.1rem}
+.sec__link{font-size:1.1rem;font-weight:500;text-decoration:none}
+.sec__link:hover{text-decoration:underline}
+.sec__intro{font-family:var(--mono);color:var(--muted);max-width:56ch;margin:0 0 1.75rem;line-height:1.55}
+
+/* ===== product rail ===== */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(16rem,calc((100% - 2rem)/3));gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+@media (max-width:760px){.rail{grid-auto-columns:82%}}
+.card{scroll-snap-align:start;background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.card__img{position:relative;aspect-ratio:1;background:var(--grey);overflow:hidden}
+.card__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card__img img{transform:scale(1.04)}
+.card__tag{position:absolute;top:1rem;right:1rem;font-size:.95rem}
+.card__name{margin:1rem 0 .55rem;font-size:1.25rem;font-weight:500}
+.card__meta{font-family:var(--mono);text-transform:uppercase;font-size:1rem;line-height:1.5;margin:0;letter-spacing:.06em}
+.card__left{display:block;margin-top:.55rem;font-family:var(--mono);font-size:1rem}
+.card__bar{display:block;height:2px;background:var(--line);margin-top:.6rem;max-width:12rem}
+.card__bar i{display:block;height:100%;background:var(--ink)}
+
+/* ===== product drawer ===== */
+.pd__img{background:var(--grey);aspect-ratio:1}
+.pd__img img{width:100%;height:100%;object-fit:cover}
+.pd__body{padding:1.6rem 2rem 2.5rem;display:grid;gap:1.2rem}
+.pd__name{margin:0;font-size:1.6rem;font-weight:500}
+.pd__desc{font-family:var(--mono);line-height:1.55;margin:0}
+.sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.sizes button{min-height:2.8rem;border:1px solid var(--line);background:var(--white);font-family:var(--mono);font-size:1rem;cursor:pointer}
+.sizes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--white)}
+.label{font-family:var(--mono);text-transform:uppercase;font-size:.85rem;letter-spacing:.08em;color:var(--muted);margin:0 0 .5rem}
+.pd__fine{font-family:var(--mono);font-size:.9rem;color:var(--muted);margin:0}
+
+/* ===== bespoke ===== */
+.bespoke{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem)}
+@media (max-width:900px){.bespoke{grid-template-columns:1fr}}
+.studio{position:sticky;top:5.5rem;align-self:start}
+@media (max-width:900px){.studio{top:4.6rem;z-index:5}}
+.studio__panel{position:relative;background:var(--grey);aspect-ratio:1;overflow:hidden}
+@media (max-width:900px){.studio__panel{aspect-ratio:4/3}}
+.studio__2d,.studio__panel model-viewer{position:absolute;inset:0;width:100%;height:100%}
+.studio__2d{padding:9%}
+.studio__2d .boot,.studio__2d .boot-tint{position:absolute;inset:9%;width:82%;height:82%}
+.studio__2d .boot{object-fit:contain}
+.boot-tint{background:var(--tint,#1a1a1a);mix-blend-mode:multiply;transition:background .5s ease;
+  -webkit-mask:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/5188ecfc-b020-410e-8753-57c8312d2877.webp") center/contain no-repeat;
+  mask:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/5188ecfc-b020-410e-8753-57c8312d2877.webp") center/contain no-repeat}
+.studio__panel[data-finish="suede"] .boot{filter:contrast(.85) brightness(1.04)}
+.studio__panel[data-finish="shine"] .boot{filter:contrast(1.12)}
+.studio__panel model-viewer{opacity:0;pointer-events:none;transition:opacity .4s}
+.studio__panel.is3d model-viewer{opacity:1;pointer-events:auto}
+.studio__panel.is3d .studio__2d{opacity:0}
+.studio__toggle{position:absolute;top:1rem;right:1rem;z-index:3;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--white)}
+.studio__toggle button{border:0;background:none;padding:.45rem .95rem;font-family:var(--mono);font-size:.85rem;cursor:pointer}
+.studio__toggle button[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.studio__spec{padding:1rem 0 0}
+.studio__spec h3{margin:0;font-size:1.3rem;font-weight:500}
+.studio__spec p{margin:.4rem 0 0;font-family:var(--mono);text-transform:uppercase;font-size:.9rem;line-height:1.5;letter-spacing:.05em;color:var(--muted)}
+.opts{display:grid}
+.opt{border:0;border-top:1px solid var(--line);margin:0;padding:1.3rem 0 1.4rem}
+.opt legend{float:left;width:100%;display:flex;justify-content:space-between;padding:0;margin-bottom:.9rem;font-size:1.15rem;font-weight:500}
+.opt legend .mono{font-weight:400;font-size:.9rem;text-transform:uppercase;color:var(--muted)}
+.chips{clear:both;display:flex;flex-wrap:wrap;gap:.45rem}
+.chips+.chips{margin-top:.6rem}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer}
+.chips label>span{display:inline-flex;align-items:center;gap:.5rem;min-height:2.6rem;padding:0 1rem;border:1px solid var(--line);border-radius:999px;font-size:.98rem;transition:border-color .2s,background .2s,color .2s}
+.chips label:hover>span{border-color:var(--ink)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.chips--swatch label>span{padding-left:.4rem}
+.chips--swatch label>span::before{content:"";width:1.6rem;height:1.6rem;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chips--cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr))}
+.chips--cards label>span{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.2rem;height:100%;padding:.75rem .9rem;border-radius:0}
+.chips--cards small{font-family:var(--mono);font-size:.78rem;line-height:1.35;opacity:.75}
+.opt__note{clear:both;font-family:var(--mono);font-size:.85rem;color:var(--muted);margin:.8rem 0 0}
+.initials{clear:both;width:9rem;border:0;border-bottom:1px solid var(--ink);padding:.4rem 0;font-family:var(--mono);font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;background:transparent}
+.initials:focus{outline:none}
+
+/* ===== making ===== */
+.making{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:end}
+@media (max-width:900px){.making{grid-template-columns:1fr}}
+.making video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0d0c;display:block}
+.making__text p{font-family:var(--mono);line-height:1.6;margin:0 0 1rem}
+
+/* ===== ledger ===== */
+.ledger__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media (max-width:640px){.ledger__grid{grid-template-columns:repeat(7,1fr)}}
+.ledger__grid li{aspect-ratio:1;display:grid;place-items:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:clamp(.8rem,1.3vw,1.05rem);color:var(--muted)}
+.ledger__grid li.taken{background:var(--ink);color:var(--white)}
+.ledger__count{font-family:var(--mono);text-transform:uppercase;font-size:1rem;letter-spacing:.06em}
+
+/* ===== bag ===== */
+.bag__items{list-style:none;margin:0;padding:0 2rem}
+.bag__item{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.bag__item img,.bag__thumb{width:5.5rem;height:5.5rem;object-fit:cover;background:var(--grey)}
+.bag__item h4{margin:0 0 .3rem;font-size:1.05rem;font-weight:500}
+.bag__item p{margin:0;font-family:var(--mono);font-size:.82rem;text-transform:uppercase;line-height:1.45;color:var(--muted)}
+.bag__remove{background:none;border:0;font-family:var(--mono);font-size:.8rem;text-decoration:underline;cursor:pointer;align-self:start}
+.bag__empty{padding:0 2rem;font-family:var(--mono);color:var(--muted)}
+.bag__form{padding:1.5rem 2rem 2.5rem;display:grid;gap:1rem;margin-top:auto;border-top:1px solid var(--line)}
+.field{display:grid;gap:.35rem}
+.field span{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.field input,.field textarea{border:0;border-bottom:1px solid var(--line);padding:.45rem 0;font-family:var(--sans);font-size:1.1rem;background:transparent;border-radius:0}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.trap{position:absolute;left:-9999px}
+.error{color:#c0001a;font-family:var(--mono);font-size:.9rem;margin:0}
+.done{padding:2rem;display:grid;gap:1rem}
+.done h3{margin:0;font-size:1.6rem;font-weight:500}
+.done p{margin:0;font-family:var(--mono);line-height:1.55}
+
+/* ===== toast + chat ===== */
+.toast{position:fixed;left:50%;bottom:1.5rem;z-index:70;transform:translate(-50%,calc(100% + 2rem));visibility:hidden;background:var(--ink);color:var(--white);padding:.9rem 1.4rem;border-radius:999px;font-size:1rem;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.chat{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.4rem;border-radius:1.4rem;background:#3d3d3c;color:var(--white);text-decoration:none;font-size:1.15rem;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.chat svg{width:24px;height:24px}
+
+/* ===== footer ===== */
+footer{margin-top:clamp(5rem,9vw,8rem);background:var(--ink);color:var(--white);padding:3rem var(--pad) 6rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){footer{grid-template-columns:1fr}}
+footer .logo{color:var(--white)}
+footer p{font-family:var(--mono);margin:.4rem 0;color:#bdbbb7}
+footer a{text-decoration:none}
+.preview-note{background:#fff4c2;color:#111;font-family:var(--mono);font-size:.9rem;padding:.8rem var(--pad);text-align:center}
+.offline img,.offline video{visibility:hidden}
+img.broken{visibility:hidden}
+.offline .studio__toggle{display:none}
+.offline .card__img::after,.offline .hero__panel::after,.offline .studio__panel::after{content:"Photo loads in your browser";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="preview-note" id="preview-note" hidden>You are viewing a preview that blocks the photos, 3D boot and film. Download this file and open it in Chrome or Safari to see everything.</div>
+<div class="announce">The First 70 | Numbered pairs, by request only</div>
+
+<header class="header">
+  <a class="logo" href="#top" aria-label="Nkosana Mhlanga, home">NKOSANA</a>
+  <div class="header__tools">
+    <button class="icon-btn" type="button" data-open="bag" aria-label="Your list">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="8.5" width="21" height="15" rx="2.5"/><path d="M10 8.5V6.5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span class="bag-count" id="bag-count" data-n="0">0</span>
+    </button>
+    <button class="icon-btn" type="button" data-open="menu" aria-label="Menu">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h22M3 14h22M3 20h22"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- MENU -->
+<aside class="drawer drawer--left" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="logo">NKOSANA</span>
+    <button class="close" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.5"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+  </div>
+  <ul class="menu__big">
+    <li><a href="#drop" data-close>The First 70</a></li>
+    <li class="gap"><a href="#bespoke" data-close>Bespoke</a></li>
+    <li><a href="#making" data-close>The Making</a></li>
+    <li><a href="#ledger" data-close>Numbered Pairs</a></li>
+  </ul>
+  <ul class="menu__small">
+    <li><a href="#" data-open="bag">Your list</a><span class="mono" id="menu-count">0</span></li>
+    <li><a href="https://ig.me/m/bynkosanamhlanga" target="_blank" rel="noreferrer">Message Nkosana</a></li>
+  </ul>
+  <div class="menu__social">
+    <a href="https://www.instagram.com/bynkosanamhlanga/" target="_blank" rel="noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="24" height="24" rx="7"/><circle cx="15" cy="15" r="5.5"/><circle cx="22" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+</aside>
+
+<!-- PRODUCT DRAWER -->
+<aside class="drawer drawer--right" id="product" aria-label="Pair details" aria-hidden="true">
+  <div class="drawer__top">
+    <span class="mono caps" id="pd-edition">Edition of 30</span>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.5"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+  </div>
+  <div class="pd__img"><img id="pd-img" alt=""></div>
+  <div class="pd__body">
+    <div>
+      <h3 class="pd__name" id="pd-name">Side Zip Boot</h3>
+      <p class="card__meta" id="pd-colour">Black calf</p>
+    </div>
+    <p class="pd__desc" id="pd-desc"></p>
+    <div>
+      <p class="label">Size (UK)</p>
+      <div class="sizes" id="pd-sizes"></div>
+    </div>
+    <button class="pill pill--solid pill--wide" type="button" id="pd-add" disabled>Choose a size</button>
+    <p class="pd__fine">Adding a pair to your list is a request, not a payment. A deposit is only taken once your number is confirmed.</p>
+  </div>
+</aside>
+
+<!-- BAG -->
+<aside class="drawer drawer--right" id="bag" aria-label="Your list" aria-hidden="true">
+  <div class="drawer__top">
+    <h2 style="margin:0;font-size:1.6rem;font-weight:500">Your list</h2>
+    <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.5"><path d="M5 5l16 16M21 5L5 21"/></svg></button>
+  </div>
+  <div id="bag-body">
+    <ul class="bag__items" id="bag-items"></ul>
+    <p class="bag__empty" id="bag-empty">Nothing on your list yet. Add a numbered pair or design your own.</p>
+  </div>
+  <form class="bag__form" id="bag-form">
+    <p class="label" style="margin:0">Send your request</p>
+    <div class="row2">
+      <label class="field"><span>Name</span><input name="name" required minlength="2" autocomplete="name"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Instagram</span><input name="instagram" placeholder="@"></label>
+      <label class="field"><span>City</span><input name="city" required minlength="2"></label>
+    </div>
+    <label class="field"><span>Anything else?</span><textarea name="notes" rows="2" maxlength="600"></textarea></label>
+    <label class="trap" aria-hidden="true">Company<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    <input type="hidden" name="items">
+    <p class="error" id="bag-error" hidden></p>
+    <button class="pill pill--solid pill--wide" type="submit" id="bag-send">Send request</button>
+    <p class="pd__fine">Every request is read by hand. Nothing is charged now.</p>
+  </form>
+</aside>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__panel">
+      <img class="hero__fallback" alt="Handmade black side zip boots" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/8b9a476d-45f7-43ec-8b7f-f8a791d70ea4.webp">
+      <model-viewer id="hero-shoe"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/hf_20261202_214939_e976e08e-a846-4f46-918b-3c4764c53644.glb"
+        alt="A side zip boot being designed, turning in 3D" camera-controls auto-rotate auto-rotate-delay="0"
+        rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="1" shadow-softness="1"
+        exposure="1.1" environment-image="neutral" camera-orbit="35deg 80deg auto" disable-zoom></model-viewer>
+      <span class="hero__badge badge live">Being designed now</span>
+      <span class="hero__note mono caps">Drag to turn</span>
+      <span class="hero__trying mono caps">Trying <b id="hero-trying">black calf</b></span>
+    </div>
+    <div class="hero__copy">
+      <p class="eyebrow">Handmade footwear</p>
+      <h1 class="h1">Footwear made slow.</h1>
+      <p class="lede">Every pair is drawn, cut and built by hand by Nkosana Mhlanga. Design your own from the leather up, or request one of seventy numbered pairs.</p>
+      <div class="hero__ctas">
+        <a class="pill pill--solid" href="#bespoke">Design your pair</a>
+        <a class="pill pill--line" href="#drop">The First 70</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 THE FIRST 70 -->
+  <section class="sec" id="drop">
+    <div class="sec__head">
+      <h2 class="sec__title"><span class="sec__no">01</span>The First 70</h2>
+      <a class="sec__link" href="#ledger">View numbers</a>
+    </div>
+    <p class="sec__intro">Seventy pairs in total, numbered 01 to 70. When they are gone, the book closes. No restock, no second run.</p>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <!-- 02 BESPOKE -->
+  <section class="sec" id="bespoke">
+    <div class="sec__head">
+      <h2 class="sec__title"><span class="sec__no">02</span>Bespoke</h2>
+      <a class="sec__link" href="#" data-open="bag">Your list</a>
+    </div>
+    <p class="sec__intro">A pair that only exists once. Choose your materials and details, then we finish the design together in a one to one consultation.</p>
+
+    <div class="bespoke">
+      <div class="studio">
+        <div class="studio__panel" id="studio" data-finish="shine">
+          <div class="studio__toggle" role="group" aria-label="View">
+            <button type="button" data-view="2d" aria-pressed="true">Photo</button>
+            <button type="button" data-view="3d" aria-pressed="false">3D</button>
+          </div>
+          <div class="studio__2d" aria-hidden="true">
+            <img class="boot" alt="" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/5188ecfc-b020-410e-8753-57c8312d2877.webp">
+            <div class="boot-tint" id="boot-tint"></div>
+          </div>
+          <model-viewer id="config-shoe"
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/hf_20261202_214939_e976e08e-a846-4f46-918b-3c4764c53644.glb"
+            alt="Your bespoke boot in 3D" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="none"
+            shadow-intensity="1" exposure="1.1" environment-image="neutral" camera-orbit="35deg 80deg auto" disable-zoom loading="lazy"></model-viewer>
+        </div>
+        <div class="studio__spec" aria-live="polite">
+          <h3 id="spec-title">Side zip boot, black box calf</h3>
+          <p id="spec-sub">Leather sole / stacked 30mm / soft square toe</p>
+        </div>
+      </div>
+
+      <form class="opts" id="config">
+        <fieldset class="opt">
+          <legend>Silhouette <span class="mono" data-show="silhouette"></span></legend>
+          <div class="chips">
+            <label><input type="radio" name="silhouette" value="Side zip boot" checked><span>Side zip boot</span></label>
+            <label><input type="radio" name="silhouette" value="Chelsea boot"><span>Chelsea boot</span></label>
+            <label><input type="radio" name="silhouette" value="Derby"><span>Derby</span></label>
+            <label><input type="radio" name="silhouette" value="Loafer"><span>Loafer</span></label>
+            <label><input type="radio" name="silhouette" value="My own idea"><span>My own idea</span></label>
+          </div>
+          <p class="opt__note">The picture shows the side zip boot. Other shapes are sketched for you in consultation.</p>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Leather <span class="mono" data-show="leather"></span></legend>
+          <div class="chips chips--cards">
+            <label><input type="radio" name="leather" value="Box calf" data-finish="shine" data-rough="0.3" checked><span>Box calf<small>Smooth, polishes to a shine</small></span></label>
+            <label><input type="radio" name="leather" value="Suede" data-finish="suede" data-rough="1"><span>Suede<small>Soft napped, matte</small></span></label>
+            <label><input type="radio" name="leather" value="Shell cordovan" data-finish="shine" data-rough="0.14"><span>Shell cordovan<small>Dense, glassy, rolls not creases</small></span></label>
+            <label><input type="radio" name="leather" value="Pebble grain" data-finish="matte" data-rough="0.6"><span>Pebble grain<small>Textured, hard wearing</small></span></label>
+            <label><input type="radio" name="leather" value="Vegetable tanned" data-finish="matte" data-rough="0.5"><span>Vegetable tanned<small>Natural, darkens with wear</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Colour <span class="mono" data-show="colour"></span></legend>
+          <div class="chips chips--swatch">
+            <label><input type="radio" name="colour" value="Black" data-hex="#1b1b1b" data-tint="0.07,0.07,0.07" checked><span style="--sw:#151515">Black</span></label>
+            <label><input type="radio" name="colour" value="Dark brown" data-hex="#4a2c1d" data-tint="0.32,0.19,0.12"><span style="--sw:#3b2418">Dark brown</span></label>
+            <label><input type="radio" name="colour" value="Tobacco" data-hex="#8a5a32" data-tint="0.50,0.29,0.14"><span style="--sw:#8a5a32">Tobacco</span></label>
+            <label><input type="radio" name="colour" value="Oxblood" data-hex="#5e1c1e" data-tint="0.42,0.10,0.11"><span style="--sw:#5a1a1c">Oxblood</span></label>
+            <label><input type="radio" name="colour" value="Olive" data-hex="#6b6e48" data-tint="0.40,0.42,0.27"><span style="--sw:#5c6040">Olive</span></label>
+            <label><input type="radio" name="colour" value="Navy" data-hex="#232b42" data-tint="0.13,0.16,0.27"><span style="--sw:#1d2438">Navy</span></label>
+            <label><input type="radio" name="colour" value="Natural" data-hex="#ffffff" data-tint="1,1,1"><span style="--sw:#d9cbb3">Natural</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Sole <span class="mono" data-show="sole"></span></legend>
+          <div class="chips">
+            <label><input type="radio" name="sole" value="Leather sole" checked><span>Leather</span></label>
+            <label><input type="radio" name="sole" value="Leather with rubber insert"><span>Leather with rubber insert</span></label>
+            <label><input type="radio" name="sole" value="Commando rubber"><span>Commando rubber</span></label>
+            <label><input type="radio" name="sole" value="Crepe"><span>Crepe</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Heel and toe</legend>
+          <div class="chips">
+            <label><input type="radio" name="heel" value="flat 20mm"><span>Flat 20mm</span></label>
+            <label><input type="radio" name="heel" value="stacked 30mm" checked><span>Stacked 30mm</span></label>
+            <label><input type="radio" name="heel" value="Cuban 45mm"><span>Cuban 45mm</span></label>
+          </div>
+          <div class="chips">
+            <label><input type="radio" name="toe" value="round toe"><span>Round</span></label>
+            <label><input type="radio" name="toe" value="soft square toe" checked><span>Soft square</span></label>
+            <label><input type="radio" name="toe" value="almond toe"><span>Almond</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Lining and hardware</legend>
+          <div class="chips">
+            <label><input type="radio" name="lining" value="natural calf lining" checked><span>Natural calf lining</span></label>
+            <label><input type="radio" name="lining" value="black calf lining"><span>Black calf lining</span></label>
+            <label><input type="radio" name="lining" value="unlined"><span>Unlined</span></label>
+          </div>
+          <div class="chips">
+            <label><input type="radio" name="hardware" value="silver zip" checked><span>Silver</span></label>
+            <label><input type="radio" name="hardware" value="antique brass zip"><span>Antique brass</span></label>
+            <label><input type="radio" name="hardware" value="black zip"><span>Black</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend>Size and initials</legend>
+          <div class="row2">
+            <label class="field"><span>Size (UK)</span><input name="size" inputmode="decimal" maxlength="5" placeholder="9"></label>
+            <label class="field"><span>Initials inside</span><input class="initials" name="initials" maxlength="3" autocomplete="off"></label>
+          </div>
+        </fieldset>
+
+        <div class="opt" style="border-top:1px solid var(--line)">
+          <button class="pill pill--solid pill--wide" type="submit">Add design to list</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 03 THE MAKING -->
+  <section class="sec" id="making">
+    <div class="sec__head">
+      <h2 class="sec__title"><span class="sec__no">03</span>The Making</h2>
+    </div>
+    <div class="making">
+      <video src="https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/2b3631ce-ab0e-474d-8699-9ba6655acd30.mp4"
+        poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/c7e1b1ba-6ff8-4209-814c-3fadbe3176a1.webp"
+        autoplay muted loop playsinline aria-label="A handmade boot, slowly revealed"></video>
+      <div class="making__text">
+        <p class="eyebrow" style="margin-bottom:1rem">Built, not produced</p>
+        <p>Every pair starts on the last. Cut, lasted, welted and closed by hand. It takes as long as it takes.</p>
+        <p>No two pairs leave the bench the same.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 NUMBERS -->
+  <section class="sec" id="ledger">
+    <div class="sec__head">
+      <h2 class="sec__title"><span class="sec__no">04</span>Numbered 01 to 70</h2>
+      <span class="ledger__count"><b id="claimed">00</b> of 70 claimed</span>
+    </div>
+    <ol class="ledger__grid" id="ledger-grid"></ol>
+  </section>
+</main>
+
+<footer>
+  <div><span class="logo">NKOSANA</span><p style="margin-top:1.2rem">footwear made slow</p></div>
+  <div><p><a href="#drop">The First 70</a></p><p><a href="#bespoke">Bespoke</a></p><p><a href="#making">The Making</a></p></div>
+  <div><p><a href="https://www.instagram.com/bynkosanamhlanga/" target="_blank" rel="noreferrer">Instagram @bynkosanamhlanga</a></p><p>London</p></div>
+</footer>
+
+<a class="chat" href="https://ig.me/m/bynkosanamhlanga" target="_blank" rel="noreferrer">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Chat
+</a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   SETTINGS: edit these
+   ========================================================= */
+const SETTINGS = {
+  // Paste your Formspree / Tally / Basin form address. Empty = test mode, nothing is sent.
+  FORM_ENDPOINT: "",
+  // Numbers already given out, e.g. [1, 2, 5]
+  CLAIMED: [],
+  // The First 70. Editions must add up to 70. "left" = how many are still open.
+  PAIRS: [
+    { id: "black", name: "Side Zip Boot", colour: "Black box calf", edition: 30, left: 30,
+      img: "https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/8b9a476d-45f7-43ec-8b7f-f8a791d70ea4.webp",
+      desc: "Black box calf, hand welted on a leather sole with a stacked 30mm heel and a silver side zip." },
+    { id: "brown", name: "Side Zip Boot", colour: "Dark brown calf", edition: 25, left: 25,
+      img: "https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/25c77ce2-7ada-4729-a5f8-bb9edc510f6f.webp",
+      desc: "Burnished dark brown calf, hand welted on a leather sole with a stacked 30mm heel." },
+    { id: "tobacco", name: "Side Zip Boot", colour: "Tobacco suede", edition: 15, left: 15,
+      img: "https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/1c330659-5f8c-44d4-bfe0-3fc7a54c9b91.webp",
+      desc: "Tobacco suede on a natural crepe sole. The softest pair of the seventy." }
+  ],
+  SIZES: ["6", "6.5", "7", "7.5", "8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12", "13", "Other"]
+};
+
+/* ---------- media check: only load 3D when the media host is reachable ---------- */
+const MEDIA_TEST = "https://d2ol7oe51mr4n9.cloudfront.net/user_3FSZsx9G4DpMStn4TGksmV143qE/5188ecfc-b020-410e-8753-57c8312d2877.webp";
+(function () {
+  const img = new Image();
+  let settled = false;
+  function online() {
+    if (settled) return; settled = true;
+    const sc = document.createElement("script");
+    sc.type = "module";
+    sc.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+    document.head.appendChild(sc);
+  }
+  function offline() {
+    if (settled) return; settled = true;
+    document.querySelectorAll("model-viewer").forEach(m => m.remove());
+    document.querySelectorAll("video").forEach(v => { v.removeAttribute("src"); v.load(); });
+    document.body.classList.add("offline");
+    document.getElementById("preview-note").hidden = false;
+  }
+  img.onload = online;
+  img.onerror = offline;
+  img.src = MEDIA_TEST;
+})();
+
+/* hide any single picture that fails, instead of a broken icon */
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.classList.add("broken"); }, true);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("on"), 2400); }
+
+/* ---------- drawers ---------- */
+const Drawers = (function () {
+  const scrim = $("#scrim");
+  let open = null;
+  function show(id) {
+    if (open) hide();
+    const d = document.getElementById(id);
+    d.classList.add("on"); d.setAttribute("aria-hidden", "false");
+    scrim.classList.add("on"); document.body.classList.add("locked");
+    open = d;
+  }
+  function hide() {
+    if (!open) return;
+    open.classList.remove("on"); open.setAttribute("aria-hidden", "true");
+    scrim.classList.remove("on"); document.body.classList.remove("locked");
+    open = null;
+  }
+  document.addEventListener("click", e => {
+    const o = e.target.closest("[data-open]");
+    if (o) { e.preventDefault(); show(o.dataset.open); return; }
+    if (e.target.closest("[data-close]")) hide();
+  });
+  scrim.addEventListener("click", hide);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+  return { show, hide };
+})();
+
+/* ---------- list (bag) ---------- */
+const Bag = (function () {
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem("nk-list") || "[]"); } catch (e) {}
+  function save() { try { localStorage.setItem("nk-list", JSON.stringify(items)); } catch (e) {} }
+  function render() {
+    $("#bag-count").textContent = items.length; $("#bag-count").dataset.n = items.length;
+    $("#menu-count").textContent = items.length;
+    $("#bag-empty").hidden = items.length > 0;
+    $("#bag-items").innerHTML = items.map((it, i) =>
+      '<li class="bag__item">' +
+        (it.img ? '<img alt="" src="' + it.img + '">' : '<span class="bag__thumb" style="background:' + (it.swatch || "#e9e7e4") + '"></span>') +
+        '<div><h4>' + it.title + '</h4><p>' + it.detail + '</p></div>' +
+        '<button class="bag__remove" type="button" data-i="' + i + '">Remove</button></li>').join("");
+    $("#bag-send").disabled = items.length === 0;
+  }
+  $("#bag-items").addEventListener("click", e => {
+    const b = e.target.closest(".bag__remove"); if (!b) return;
+    items.splice(Number(b.dataset.i), 1); save(); render();
+  });
+  function add(it) { items.push(it); save(); render(); }
+  function clear() { items = []; save(); render(); }
+  render();
+  return { add, clear, all: () => items };
+})();
+
+/* ---------- product rail + drawer ---------- */
+(function () {
+  const rail = $("#rail");
+  rail.innerHTML = SETTINGS.PAIRS.map(p => {
+    const pct = Math.round(100 * (p.edition - p.left) / p.edition);
+    return '<button class="card" type="button" data-pair="' + p.id + '">' +
+      '<div class="card__img"><img alt="' + p.name + ', ' + p.colour + '" src="' + p.img + '" loading="lazy">' +
+      '<span class="card__tag badge">' + (p.left > 0 ? "By request" : "Closed") + '</span></div>' +
+      '<h3 class="card__name">' + p.name + '</h3>' +
+      '<p class="card__meta">' + p.colour + '<br>Edition of ' + p.edition + '</p>' +
+      '<span class="card__left">' + p.left + ' of ' + p.edition + ' open</span>' +
+      '<span class="card__bar"><i style="width:' + pct + '%"></i></span></button>';
+  }).join("");
+
+  let current = null, size = null;
+  const add = $("#pd-add");
+  $("#pd-sizes").innerHTML = SETTINGS.SIZES.map(s => '<button type="button" aria-pressed="false" data-size="' + s + '">' + s + '</button>').join("");
+  $("#pd-sizes").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $$("#pd-sizes button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    size = b.dataset.size; add.disabled = false; add.textContent = "Add to list";
+  });
+  rail.addEventListener("click", e => {
+    const c = e.target.closest("[data-pair]"); if (!c) return;
+    current = SETTINGS.PAIRS.find(p => p.id === c.dataset.pair);
+    size = null; add.disabled = true; add.textContent = "Choose a size";
+    $$("#pd-sizes button").forEach(x => x.setAttribute("aria-pressed", "false"));
+    $("#pd-img").src = current.img; $("#pd-img").alt = current.name + ", " + current.colour;
+    $("#pd-name").textContent = current.name; $("#pd-colour").textContent = current.colour;
+    $("#pd-edition").textContent = "Edition of " + current.edition;
+    $("#pd-desc").textContent = current.desc;
+    Drawers.show("product");
+  });
+  add.addEventListener("click", () => {
+    if (!current || !size) return;
+    Bag.add({ type: "The First 70", title: current.name, detail: current.colour + " / UK " + size + " / edition of " + current.edition, img: current.img });
+    Drawers.hide(); toast("Added to your list");
+  });
+})();
+
+/* ---------- 3D tint ---------- */
+const Shoe = (function () {
+  function apply(el, tint, rough) {
+    if (!el || !el.model) return;
+    el.model.materials.forEach(m => {
+      const p = m.pbrMetallicRoughness;
+      p.setBaseColorFactor([tint[0], tint[1], tint[2], 1]);
+      if (rough != null) { p.setRoughnessFactor(rough); p.setMetallicFactor(0); }
+    });
+  }
+  function set(el, tint, rough) { if (!el) return; el._want = [tint, rough]; apply(el, tint, rough); }
+  $$("model-viewer").forEach(el => el.addEventListener("load", () => {
+    el.closest(".hero__panel") && el.parentElement.querySelector(".hero__fallback") && (el.parentElement.querySelector(".hero__fallback").style.opacity = "0");
+    if (el._want) apply(el, el._want[0], el._want[1]);
+  }));
+  return { set };
+})();
+
+/* ---------- hero: trying leathers ---------- */
+(function () {
+  const hero = $("#hero-shoe"), label = $("#hero-trying");
+  const trials = [
+    ["black calf", [0.07, 0.07, 0.07], 0.3], ["tobacco suede", [0.50, 0.29, 0.14], 1],
+    ["oxblood cordovan", [0.42, 0.10, 0.11], 0.14], ["dark brown grain", [0.32, 0.19, 0.12], 0.6],
+    ["natural veg tan", [1, 1, 1], 0.5]
+  ];
+  let i = 0;
+  function show() { const t = trials[i]; label.textContent = t[0]; Shoe.set(hero, t[1], t[2]); }
+  show();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { i = (i + 1) % trials.length; show(); }, 3000);
+})();
+
+/* ---------- bespoke studio ---------- */
+(function () {
+  const form = $("#config"), studio = $("#studio"), tint = $("#boot-tint"), viewer = $("#config-shoe");
+  const pick = n => form.querySelector('[name="' + n + '"]:checked');
+  function spec() {
+    return {
+      silhouette: pick("silhouette").value, leather: pick("leather").value, colour: pick("colour").value,
+      sole: pick("sole").value, heel: pick("heel").value, toe: pick("toe").value,
+      lining: pick("lining").value, hardware: pick("hardware").value,
+      size: form.size.value.trim(), initials: form.initials.value.trim().toUpperCase()
+    };
+  }
+  function update() {
+    const s = spec();
+    $("#spec-title").textContent = s.silhouette + ", " + s.colour.toLowerCase() + " " + s.leather.toLowerCase();
+    $("#spec-sub").textContent = [s.sole, s.heel, s.toe, s.lining, s.hardware].join(" / ") + (s.initials ? " / " + s.initials : "");
+    $$("[data-show]").forEach(el => { el.textContent = s[el.dataset.show] || ""; });
+    const c = pick("colour"), l = pick("leather");
+    tint.style.setProperty("--tint", c.dataset.hex);
+    studio.dataset.finish = l.dataset.finish;
+    Shoe.set(viewer, c.dataset.tint.split(",").map(Number), Number(l.dataset.rough));
+  }
+  form.addEventListener("change", update);
+  form.addEventListener("input", update);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const s = spec();
+    Bag.add({
+      type: "Bespoke", title: "Bespoke " + s.silhouette.toLowerCase(),
+      detail: [s.colour + " " + s.leather, s.sole, s.heel, s.toe, s.lining, s.hardware, s.size ? "UK " + s.size : "", s.initials ? "initials " + s.initials : ""].filter(Boolean).join(" / "),
+      swatch: pick("colour").dataset.hex
+    });
+    toast("Design added to your list");
+    Drawers.show("bag");
+  });
+  $$("[data-view]").forEach(b => b.addEventListener("click", () => {
+    const is3d = b.dataset.view === "3d";
+    studio.classList.toggle("is3d", is3d);
+    $$("[data-view]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    if (is3d && viewer.dismissPoster) viewer.dismissPoster();
+  }));
+  update();
+})();
+
+/* ---------- ledger ---------- */
+(function () {
+  const taken = new Set(SETTINGS.CLAIMED);
+  let h = "";
+  for (let n = 1; n <= 70; n++) h += '<li class="' + (taken.has(n) ? "taken" : "") + '">' + String(n).padStart(2, "0") + '<span class="sr">' + (taken.has(n) ? " claimed" : " open") + "</span></li>";
+  $("#ledger-grid").innerHTML = h;
+  $("#claimed").textContent = String(taken.size).padStart(2, "0");
+})();
+
+/* ---------- send request ---------- */
+(function () {
+  const form = $("#bag-form"), err = $("#bag-error"), btn = $("#bag-send");
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true;
+    if (!Bag.all().length) return;
+    if (!form.reportValidity()) return;
+    form.items.value = Bag.all().map((it, i) => (i + 1) + ". [" + it.type + "] " + it.title + ": " + it.detail).join("\n");
+    const data = new FormData(form);
+    if (data.get("_gotcha")) return;
+    btn.disabled = true; btn.textContent = "Sending";
+    try {
+      if (SETTINGS.FORM_ENDPOINT) {
+        const r = await fetch(SETTINGS.FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error("failed");
+      } else {
+        console.info("Test mode, request not sent");
+      }
+      Bag.clear();
+      $("#bag-body").innerHTML = '<div class="done"><p class="mono caps">Request received</p><h3>Your request is in.</h3><p>Every request is read by hand. If a place opens for you, Nkosana will be in touch directly to arrange your consultation and confirm your number.</p></div>';
+      form.hidden = true;
+    } catch (x) {
+      err.textContent = "That did not go through. Please try again in a moment.";
+      err.hidden = false; btn.disabled = false; btn.textContent = "Send request";
+    }
+  });
+})();
+</script>
+</body>
+</html>
